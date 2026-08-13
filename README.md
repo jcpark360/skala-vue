@@ -52,7 +52,8 @@ cp .env.example .env.local
 VITE_OPENWEATHER_API_KEY=실제_OpenWeatherMap_API_키
 ```
 
-`.env.local`을 포함한 `.env` 계열 파일은 Git에서 제외되며 `.env.example`만 예시로 관리합니다.
+`.env.local`은 Git에서 제외합니다. 공개 URL만 담은 `.env.staging`, `.env.production`과
+`.env.example`은 Code Challenge 및 실행 예시로 관리합니다.
 
 ## 실행 명령
 
@@ -63,8 +64,15 @@ npm run dev
 # ESLint 검사
 npm run lint
 
+# Code Challenge 파일 Prettier 포맷
+npm run format
+
 # 규칙 기반 추천 테스트
 npm test
+
+# staging / production 환경별 빌드
+npm run build:staging
+npm run build:production
 
 # 프로덕션 빌드
 npm run build
@@ -90,6 +98,18 @@ npm run check
 | 그 외 경로 | Catch-all 404 화면 |
 
 라우트 컴포넌트는 동적 import를 사용해 지연 로딩합니다.
+
+## PracticeApp Code Challenge
+
+`src/App.vue`의 `MODE`를 `practice`로 설정하면 기존 강의 예제 아래에서 다음 실습을
+직접 실행할 수 있습니다.
+
+| 교재 페이지 | 구현 내용 |
+|---|---|
+| 193 | Pinia Counter Store의 state, getter, increment/decrement/reset action |
+| 211 | OpenWeatherMap 현재 날씨 조회와 JSONPlaceholder GET/POST/PATCH/DELETE |
+| 228–230 | Element Plus 회원가입 검증, 상품 수량·평점, 삭제 확인·진행률 |
+| 274–277 | ESLint `eqeqeq`, Prettier, 환경별 URL, staging/production/default build |
 
 ## Hands-on 요구사항 반영
 

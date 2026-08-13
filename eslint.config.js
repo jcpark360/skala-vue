@@ -19,6 +19,7 @@ export default [
       },
     },
     rules: {
+      eqeqeq: ['error', 'always'],
       'no-console': 'off',
       'vue/multi-word-component-names': 'off',
     },

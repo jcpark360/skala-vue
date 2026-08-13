@@ -52,6 +52,13 @@ import PropsEmitsParent from '@/components/practices/component/PropsEmitsParent.
 import SlotDefaultParent from '@/components/practices/component/SlotDefaultParent.vue'
 import SlotNamedParent from '@/components/practices/component/SlotNamedParent.vue'
 import SlotScopedParent from '@/components/practices/component/SlotScopedParent.vue'
+
+// Code Challenge - Pinia, Axios, UI Libraries, Build & Deployment
+import StoreCounter from '@/components/practices/library/StoreCounter.vue'
+import AxiosWeather from '@/components/practices/library/AxiosWeather.vue'
+import AxiosJson from '@/components/practices/library/AxiosJson.vue'
+import ElementUiChallenge from '@/components/practices/library/ElementUiChallenge.vue'
+import BuildChallenge from '@/components/practices/library/BuildChallenge.vue'
 </script>
 
 <template>
@@ -114,6 +121,29 @@ import SlotScopedParent from '@/components/practices/component/SlotScopedParent.
     <SlotDefaultParent />
     <SlotNamedParent />
     <SlotScopedParent />
+
+    <section class="code-challenge-area">
+      <div class="code-challenge-hero">
+        <span>FULL-STACK ENGINEERING · VUE.JS</span>
+        <h1>Library & Build Code Challenges</h1>
+        <p>교재 193, 211, 228–230, 274–277페이지 실습을 한 화면에서 실행합니다.</p>
+      </div>
+
+      <h2>1. Pinia Store</h2>
+      <StoreCounter />
+
+      <h2>2. Axios</h2>
+      <div class="challenge-grid challenge-grid--two">
+        <AxiosWeather />
+        <AxiosJson />
+      </div>
+
+      <h2>3. Element Plus UI Libraries</h2>
+      <ElementUiChallenge />
+
+      <h2>4. Vite Build & Deployment</h2>
+      <BuildChallenge />
+    </section>
   </div>
 </template>
 

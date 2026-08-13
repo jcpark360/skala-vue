@@ -1,95 +1,117 @@
 <script setup>
-import { ref, computed, watch, watchEffect } from 'vue'
-// 1. 컴포넌트 파일명 국룰 표기법(PascalCase) 매칭 수입
+import { computed, ref, watch, watchEffect } from 'vue'
 import BaseDashboardCard from './BaseDashboardCard.vue'
 import SearchBar from './SearchBar.vue'
 import WeatherCard from './WeatherCard.vue'
 
 const weatherList = ref([
-    { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
-    { id: 'city_02', name: '수원', temp: 24, status: '비' },
-    { id: 'city_03', name: '부산', temp: 26, status: '구름' },
+  { id: 'city_01', name: '서울', temp: 28, status: '맑음', humidity: 55 },
+  { id: 'city_02', name: '수원', temp: 24, status: '비', humidity: 78 },
+  { id: 'city_03', name: '부산', temp: 26, status: '구름', humidity: 70 },
+  { id: 'city_04', name: '울산', temp: 25, status: '맑음', humidity: 62 },
+  { id: 'city_05', name: '용인', temp: 23, status: '구름', humidity: 65 },
 ])
 
 const searchQuery = ref('')
 const selectedCityInfo = ref('카드를 클릭하거나 검색해 보세요.')
-const showDetail = (cityName, status) => {
-    window.alert(`${cityName}의 현재 날씨는 [${status}] 상태입니다.`)
-}
+const supportedCityNames = computed(() => weatherList.value.map((item) => item.name))
 
-// [요구사항] computed를 활용한 실시간 검색 필터링 연산기
 const filteredWeatherList = computed(() => {
-    // 사용자가 입력한 검색어의 앞뒤 공백을 제거합니다.
-    const query = searchQuery.value.trim()
+  const query = searchQuery.value.trim()
+  if (!query) return weatherList.value
+  return weatherList.value.filter((item) => item.name.includes(query))
+})
 
-    // 검색어가 비어있다면 원본 weatherList를 그대로 보여줍니다.
-    if (!query) {
-        return weatherList.value
-    }
 watch(selectedCityInfo, (newInfo) => {
-    console.log(`👁️ [watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo}"`)
-})
-watchEffect(() => {
-    console.log(`🤖 [watchEffect 자동 호출] 현재 검색어 '${searchQuery.value}'에 매칭되는 API 데이터를 필터링합니다.`)
-})
-    // 검색어가 포함된 도시만 칼같이 필터링하여 실시간으로 뱉어냅니다.
-    return weatherList.value.filter((item) => item.name.includes(query))
+  console.log(`[watch 감지] 상태 바 문구가 업데이트되었습니다 -> "${newInfo}"`)
 })
 
+watchEffect(() => {
+  console.log(`[watchEffect 자동 호출] 현재 검색어: '${searchQuery.value}'`)
+})
+
+const showDetail = (cityId) => {
+  const city = weatherList.value.find((item) => item.id === cityId)
+  if (city) window.alert(`${city.name}은 현재 ${city.temp}°C이고 [${city.status}] 상태입니다.`)
+}
 </script>
 
 <template>
-    <div class="dashboard-wrapper"> 
-        
-        <!-- 검색 영역 -->
-        <section class="search-box">
-            <h3> 도시 검색</h3>
-            <input
-                type="text"
-                :value="searchQuery"
-                @input="(e) => (searchQuery = e.target.value)"
-                placeholder="검색할 도시 이름 입력"
-            />
-            <p>
-                검색 중인 도시: <strong>{{ searchQuery }}</strong>
-            </p>
-        </section>
+  <div class="component-dashboard">
+    <BaseDashboardCard>
+      <SearchBar
+        :current-query="searchQuery"
+        :supported-cities="supportedCityNames"
+        @update-query="searchQuery = $event"
+      />
+    </BaseDashboardCard>
 
-        <!-- 날씨 카드 목록 영역 -->
-        <section class="list-box">
-            <h3> 지역별 날씨 현황</h3>
-            
-            <!-- 요구사항 1: 카드 <div>에 @click 이벤트(백틱 사용) 추가 -->
-            <div 
-                v-for="item in filteredWeatherList" 
-                :key="item.id" 
-                class="weather-card"
-                @click="selectedCityInfo = `${item.name}이 선택되었습니다.`"
-            >
-                <h4>{{ item.name }} ({{ item.status }})</h4>
-                <p>현재 기온: {{ item.temp }}°C</p>
-                <span v-if="item.temp >= 25" class="badge hot"> 더움 (25도 이상)</span>
-                <span v-else class="badge cool"> 선선함 (25도 미만)</span>
-
-                <!-- [요구사항] 뱃지 아래에 버튼 추가 (.stop 수식어 사용) -->
-                <button class="btn-detail" @click.stop="showDetail(item.name, item.status)">
-                    상세보기
-                </button>
-            </div>
-
-            <p v-if="filteredWeatherList.length === 0" style="text-align: center; color: #e74c3c; padding: 10px 0">
-                😭 검색 결과와 일치하는 도시가 없습니다.
-            </p>
-        </section>
-
-        <!-- 요구사항 2: </section>이 끝난 직후에 상태바 <div> 추가 -->
-        <div class="status-bar">
-            {{ selectedCityInfo }}
+    <BaseDashboardCard>
+      <div class="component-list-heading">
+        <div>
+          <span>COMPONENT WEATHER</span>
+          <h3>지역별 날씨 현황</h3>
         </div>
+        <small>{{ filteredWeatherList.length }}개 도시</small>
+      </div>
 
-    </div>
+      <div v-if="filteredWeatherList.length" class="component-weather-grid">
+        <WeatherCard
+          v-for="item in filteredWeatherList"
+          :key="item.id"
+          :city-item="item"
+          @select-card="selectedCityInfo = $event"
+          @click-detail="showDetail"
+        />
+      </div>
+      <p v-else class="component-empty">검색 결과와 일치하는 도시가 없습니다.</p>
+    </BaseDashboardCard>
+
+    <div class="status-bar">{{ selectedCityInfo }}</div>
+  </div>
 </template>
 
-<style lang="scss" scoped>
-/* 여기에 스타일 작성 */
+<style scoped>
+.component-dashboard {
+  display: grid;
+  gap: 18px;
+}
+.component-dashboard :deep(.el-card__body) {
+  padding: 22px;
+}
+.component-list-heading {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.component-list-heading span {
+  color: var(--weather-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.component-list-heading h3 {
+  color: var(--weather-text);
+  margin: 4px 0 0;
+}
+.component-list-heading small,
+.component-empty {
+  color: var(--weather-text-muted);
+}
+.component-weather-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.component-empty {
+  margin: 0;
+  padding: 30px;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .component-weather-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

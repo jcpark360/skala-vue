@@ -2,15 +2,17 @@
 import { ref } from 'vue'
 
 const weatherList = ref([
-    { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
-    { id: 'city_02', name: '수원', temp: 24, status: '비' },
-    { id: 'city_03', name: '부산', temp: 26, status: '구름' },
+  { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
+  { id: 'city_02', name: '수원', temp: 24, status: '비' },
+  { id: 'city_03', name: '부산', temp: 26, status: '구름' },
+  { id: 'city_04', name: '울산', temp: 25, status: '맑음' },
+  { id: 'city_05', name: '용인', temp: 23, status: '구름' },
 ])
 
 const searchQuery = ref('')
 const selectedCityInfo = ref('카드를 클릭하거나 검색해 보세요.')
-const showDetail = (cityName, status) => {
-    window.alert(`${cityName}의 현재 날씨는 [${status}] 상태입니다.`)
+const showDetail = (cityName, temp, status) => {
+  window.alert(`${cityName}은 현재 ${temp}°C이고 [${status}] 상태입니다.`)
 }
 </script>
 
@@ -48,7 +50,7 @@ const showDetail = (cityName, status) => {
                 <span v-else class="badge cool"> 선선함 (25도 미만)</span>
 
                 <!-- [요구사항] 뱃지 아래에 버튼 추가 (.stop 수식어 사용) -->
-                <button class="btn-detail" @click.stop="showDetail(item.name, item.status)">
+                <button class="btn-detail" @click.stop="showDetail(item.name, item.temp, item.status)">
                     상세보기
                 </button>
             </div>

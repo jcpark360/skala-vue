@@ -1,10 +1,20 @@
 @import './base.css';
 
 #app {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 2rem;
   font-weight: normal;
+}
+
+html,
+body {
+  background: var(--weather-background);
+  color: var(--weather-text);
+}
+
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a,
@@ -23,13 +33,17 @@ a,
 
 @media (min-width: 1024px) {
   body {
-    display: flex;
-    place-items: center;
+    display: block;
   }
 
   #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: block;
     padding: 0 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  #app {
+    padding: 10px;
   }
 }

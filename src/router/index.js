@@ -1,16 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import WeatherHomeView from '../views/WeatherHomeView.vue'
 
 const routes = [
   {
     path: '/',
     name: 'WeatherHome',
-    component: WeatherHomeView,
+    component: () => import('../views/WeatherHomeView.vue'),
   },
   {
-    path: '/about',
+    path: '/info',
     name: 'WeatherAbout',
     component: () => import('../views/WeatherAboutView.vue'),
+  },
+  {
+    path: '/running',
+    name: 'RunningRecommendation',
+    component: () => import('../views/RunningRecommendationView.vue'),
   },
   {
     path: '/weather/:cityId',
